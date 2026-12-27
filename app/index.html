@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#286B32">
+  <title>CHILL ĐI – Hệ thống quản lý quán cà phê tự phục vụ tích hợp QR Code</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="landing">
+    <nav class="l-nav">
+      <span id="brand"></span>
+      <a class="btn btn-sm btn-outline" href="#tables">Quét QR mô phỏng</a>
+    </nav>
+
+    <section class="l-hero">
+      <div>
+        <span class="badge badge-green">Prototype · Đảm bảo chất lượng &amp; Kiểm thử phần mềm</span>
+        <h1 style="margin-top:14px">Quét mã tại bàn,<br><em>đặt món trong một chạm.</em></h1>
+        <p>Website mô phỏng hệ thống quản lý quán cà phê tự phục vụ tích hợp QR Code của quán <b>CHILL ĐI</b>. Bao gồm phân hệ khách hàng, nhân viên, quản lý và hóa đơn điện tử, bám theo SRS/SDD đã chốt của nhóm.</p>
+        <div class="row" style="flex-wrap:wrap">
+          <a class="btn btn-primary btn-lg" href="customer.html?ban=B05">Trải nghiệm như khách (Bàn B05)</a>
+          <a class="btn btn-outline btn-lg" href="staff.html">Màn hình nhân viên</a>
+        </div>
+      </div>
+      <div class="l-art" aria-hidden="true">
+        <div class="phone-mini" id="miniQR"></div>
+        <div class="cups" id="heroCups"></div>
+      </div>
+    </section>
+
+    <div class="l-cards">
+      <article class="card l-card">
+        <span class="ic" data-icon="user"></span>
+        <h3>Khách hàng</h3>
+        <span class="codes">SCR-QR · SCR-DM · SCR-TT · SCR-TD · SCR-TV · SCR-KM</span>
+        <ul>
+          <li>Menu theo danh mục, chọn size S/M/L, giỏ hàng</li>
+          <li>Thanh toán VietQR (đếm ngược 10:00) hoặc tại quầy</li>
+          <li>Theo dõi đơn tự cập nhật, thẻ Mua 8 tặng 1</li>
+        </ul>
+        <a class="btn btn-primary" href="customer.html?ban=B05">Mở giao diện khách</a>
+      </article>
+      <article class="card l-card">
+        <span class="ic" data-icon="cash"></span>
+        <h3>Nhân viên</h3>
+        <span class="codes">SCR-PC · Thu ngân · Pha chế</span>
+        <ul>
+          <li>Thu ngân: tìm mã đơn, thu tiền mặt, “Đã giao”</li>
+          <li>Pha chế: 3 cột Chờ / Đang pha / Hoàn thành</li>
+          <li>Đối soát chuyển khoản &amp; danh sách hoàn tiền</li>
+        </ul>
+        <a class="btn btn-primary" href="staff.html">Mở giao diện nhân viên</a>
+      </article>
+      <article class="card l-card">
+        <span class="ic" data-icon="chart"></span>
+        <h3>Quản lý</h3>
+        <span class="codes">SCR-QL · Doanh thu · Menu · Nhân viên · Báo cáo</span>
+        <ul>
+          <li>Doanh thu theo kỳ, bấm biểu đồ xem đơn</li>
+          <li>Thêm / sửa / xóa món, bật tắt còn hàng</li>
+          <li>Quản lý nhân viên, xuất báo cáo Excel / PDF</li>
+        </ul>
+        <a class="btn btn-primary" href="manager.html">Mở giao diện quản lý</a>
+      </article>
+    </div>
+
+    <h2 class="section-title" id="tables">Mô phỏng quét mã QR tại bàn</h2>
+    <p class="section-sub">Mỗi bàn (B01–B20) có một mã QR chứa đường dẫn <code>customer.html?ban=Bxx</code>. Bấm vào một bàn để mô phỏng việc khách quét mã. Hai ô cuối dùng để kiểm thử mã QR không hợp lệ.</p>
+    <div class="qr-tables" id="qrTables"></div>
+
+    <h2 class="section-title">Các giới hạn nghiệp vụ hiển thị trên giao diện</h2>
+    <p class="section-sub">Đây là các điểm kiểm thử giá trị biên ở Chương 4. Dùng nút “🧪 Kiểm thử” ở góc dưới mỗi trang để tua giờ hệ thống.</p>
+    <div class="rules-grid">
+      <div class="rule"><b>1 – 10 ly</b><span>mỗi dòng món · tối đa 20 ly / đơn</span></div>
+      <div class="rule"><b>100 ký tự</b><span>ghi chú có bộ đếm 0/100</span></div>
+      <div class="rule"><b>10:00</b><span>hạn VietQR (→ thất bại) và tiền mặt (→ hủy)</span></div>
+      <div class="rule"><b>15 phút</b><span>pha chế quá hạn bật cờ “Chậm hơn dự kiến”</span></div>
+      <div class="rule"><b>OTP 180 giây</b><span>6 số · sai tối đa 3 lần · gửi lại sau 60 giây</span></div>
+      <div class="rule"><b>x/8 ly</b><span>đủ 8 ly tạo phiếu · HSD ngày tạo + 15 ngày</span></div>
+    </div>
+
+    <div class="alert alert-warn" style="margin-top:28px">
+      <span><b>Lưu ý:</b> Đây là prototype Front-end. Thanh toán ngân hàng, gửi OTP và webhook đều được <b>mô phỏng</b> trên trình duyệt (localStorage); website không kết nối ngân hàng, không gửi SMS và không gọi API thật.</span>
+    </div>
+
+    <footer class="footer">
+      <span>© CHILL ĐI · Prototype phục vụ báo cáo môn Đảm bảo chất lượng và Kiểm thử phần mềm</span>
+      <span>Tài khoản thành viên mẫu: 0901234567 (7/8 ly) · 0912345678 (có phiếu quà)</span>
+    </footer>
+  </div>
+  <script src="assets/vendor/qrcode.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

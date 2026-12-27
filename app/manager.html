@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173D1D">
+  <title>CHILL ĐI – Quản lý</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dash-body">
+  <div class="dash">
+    <aside class="side" id="side">
+      <a href="index.html" class="brand" id="sideBrand"></a>
+      <div class="side-label">Quản lý</div>
+      <a class="side-link" href="#overview" data-nav="overview"><span data-icon="chart"></span>Quản lý doanh thu</a>
+      <a class="side-link" href="#menu" data-nav="menu"><span data-icon="cup"></span>Quản lý menu</a>
+      <a class="side-link" href="#categories" data-nav="categories"><span data-icon="tag"></span>Danh mục sản phẩm</a>
+      <a class="side-link" href="#orders" data-nav="orders"><span data-icon="receipt"></span>Đơn hàng</a>
+      <a class="side-link" href="#employees" data-nav="employees"><span data-icon="user"></span>Quản lý nhân viên</a>
+      <a class="side-link" href="#payment" data-nav="payment"><span data-icon="qr"></span>Cài đặt thanh toán</a>
+      <div class="side-label">Chuyển phân hệ</div>
+      <a class="side-link" href="staff.html"><span data-icon="cash"></span>Nhân viên</a>
+      <a class="side-link" href="index.html"><span data-icon="home"></span>Trang chủ prototype</a>
+      <div class="side-foot">Dữ liệu doanh thu 7 ngày gần nhất là dữ liệu mẫu sinh tự động để minh họa.</div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-head">
+        <div class="row">
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Mở menu"><span data-icon="list"></span></button>
+          <div><h1 id="pageTitle">Tổng quan</h1><p id="pageSub"></p></div>
+        </div>
+        <span class="clock-pill" id="clock"></span>
+      </header>
+      <div id="view"></div>
+    </main>
+  </div>
+  <script src="assets/vendor/qrcode.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/xlsx-lite.js"></script>
+  <script src="js/manager.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173D1D">
+  <title>CHILL ĐI – Nhân viên (Thu ngân · Pha chế)</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dash-body">
+  <div class="dash">
+    <aside class="side" id="side">
+      <a href="index.html" class="brand" id="sideBrand"></a>
+      <div class="side-label">Nhân viên</div>
+      <a class="side-link" href="#cashier" data-nav="cashier"><span data-icon="cash"></span>Thu ngân<span class="cnt" data-count="cashier" hidden></span></a>
+      <a class="side-link" href="#barista" data-nav="barista"><span data-icon="cup"></span>Pha chế<span class="cnt" data-count="barista" hidden></span></a>
+      <a class="side-link" href="#history" data-nav="history"><span data-icon="receipt"></span>Lịch sử đơn</a>
+      <a class="side-link" href="#recon" data-nav="recon"><span data-icon="bank"></span>Đối soát &amp; hoàn tiền<span class="cnt" data-count="recon" hidden></span></a>
+      <div class="side-label">Chuyển phân hệ</div>
+      <a class="side-link" href="manager.html"><span data-icon="chart"></span>Quản lý</a>
+      <a class="side-link" href="index.html"><span data-icon="home"></span>Trang chủ prototype</a>
+      <div class="side-foot">Ca làm việc mô phỏng · dữ liệu lưu trên trình duyệt (localStorage)</div>
+    </aside>
+    <main class="dash-main">
+      <header class="dash-head">
+        <div class="row">
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Mở menu"><span data-icon="list"></span></button>
+          <div><h1 id="pageTitle">Thu ngân</h1><p id="pageSub"></p></div>
+        </div>
+        <span class="clock-pill" id="clock"></span>
+      </header>
+      <div id="view"></div>
+    </main>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>
